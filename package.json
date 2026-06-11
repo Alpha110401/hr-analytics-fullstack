@@ -1,0 +1,17 @@
+{
+  "name": "hr-analytics-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack AttritionAI HR Dashboard with JSON Database and Authentication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

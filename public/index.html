@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttritionAI - HR Analytics & Retention Platform</title>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-icon">A</div>
+        <span class="sidebar-title">AttritionAI</span>
+      </div>
+      
+      <ul class="sidebar-menu" id="sidebar-menu-list">
+        <!-- Rendered dynamically by app.js -->
+      </ul>
+      
+      <div class="sidebar-footer">
+        <!-- Guide Card -->
+        <div class="guide-card">
+          <h4>Need help?</h4>
+          <p>Explore AI-powered retention strategies & insights.</p>
+          <button class="btn-guide" id="btn-open-guide">Open Guide</button>
+        </div>
+        
+        <!-- User Profile Card (Includes Logout button) -->
+        <div class="user-profile-section" style="justify-content: space-between; width: 100%;">
+          <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" id="btn-goto-settings">
+            <div class="user-avatar" id="user-avatar-initials">SM</div>
+            <div class="user-details">
+              <span class="user-name" id="user-display-name">Sarah Miller</span>
+              <span class="user-role" id="user-display-role">HR Manager</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn-close-modal" title="Log Out" style="color: var(--danger); font-size: 1.25rem;">
+            <i data-lucide="log-out" style="width:18px; height:18px;"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Global Top Header -->
+      <header class="header">
+        <div class="header-left">
+          <div class="header-title-row">
+            <h1 class="page-title" id="page-title-label">Dashboard</h1>
+          </div>
+          <p class="header-subtitle" id="page-subtitle-label">Workforce analytics for last 30 days - All Departments</p>
+        </div>
+        
+        <div class="header-right">
+          <!-- Search box -->
+          <div class="search-container">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" placeholder="Search employees, departments, insights..." class="search-input" id="global-search-bar">
+          </div>
+          
+          <!-- Filters -->
+          <select class="header-select" id="filter-period-select">
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 3 months</option>
+            <option value="365">Last year</option>
+          </select>
+          
+          <select class="header-select" id="filter-dept-select">
+            <option value="All">All Departments</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Product">Product</option>
+            <option value="Sales">Sales</option>
+            <option value="Support">Support</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Finance">Finance</option>
+            <option value="HR">HR</option>
+            <option value="Operations">Operations</option>
+          </select>
+          
+          <!-- AI Button -->
+          <button class="btn-ai-assistant" id="btn-open-ai-chat">
+            <i data-lucide="sparkles"></i>
+            AI Assistant
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Content View Container -->
+      <div id="view-viewport" class="view-wrapper animate-fade-in">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  
+  <!-- Add Employee Modal -->
+  <div class="modal-overlay" id="modal-add-employee">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Employee</h3>
+        <button class="btn-close-modal" onclick="closeModal('modal-add-employee')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-emp-first">First Name</label>
+            <input type="text" id="new-emp-first" class="form-input" placeholder="e.g. John">
+          </div>
+          <div class="form-group">
+            <label for="new-emp-last">Last Name</label>
+            <input type="text" id="new-emp-last" class="form-input" placeholder="e.g. Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-emp-email">Email</label>
+          <input type="email" id="new-emp-email" class="form-input" placeholder="e.g. john.doe@company.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-emp-dept">Department</label>
+            <select id="new-emp-dept" class="form-input">
+              <option value="Engineering">Engineering</option>
+              <option value="Product">Product</option>
+              <option value="Sales">Sales</option>
+              <option value="Support">Support</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Finance">Finance</option>
+              <option value="HR">HR</option>
+              <option value="Operations">Operations</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-emp-role">Role</label>
+            <input type="text" id="new-emp-role" class="form-input" placeholder="e.g. Software Engineer">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-emp-salary">Salary ($)</label>
+            <input type="number" id="new-emp-salary" class="form-input" placeholder="e.g. 100000" value="100000">
+          </div>
+          <div class="form-group">
+            <label for="new-emp-status">Status</label>
+            <select id="new-emp-status" class="form-input">
+              <option value="Active">Active</option>
+              <option value="At Risk">At Risk</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-add-employee')">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-new-employee">Add Employee</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Panel (Sidebar Modal) -->
+  <div class="modal-overlay ai-assistant-overlay" id="modal-ai-assistant">
+    <div class="modal-content ai-assistant-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="sparkles" style="color:var(--primary);"></i>
+          AttritionAI Assistant
+        </h3>
+        <button class="btn-close-modal" onclick="closeModal('modal-ai-assistant')">&times;</button>
+      </div>
+      <div class="chat-history" id="ai-chat-history">
+        <div class="chat-bubble assistant">
+          Hello Sarah! I am your AI HR Assistant. How can I help you analyze attrition risk or review recommendations today?
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="ai-chat-input" class="form-input" style="flex-grow:1;" placeholder="Ask anything about employee risk...">
+        <button class="btn btn-primary" id="btn-send-chat-msg" style="padding: 8px 12px; display:flex; align-items:center;">
+          <i data-lucide="send" style="width:16px; height:16px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guide Modal -->
+  <div class="modal-overlay" id="modal-guide">
+    <div class="modal-content" style="max-width: 550px;">
+      <div class="modal-header">
+        <h3 class="modal-title">AttritionAI Platform Guide</h3>
+        <button class="btn-close-modal" onclick="closeModal('modal-guide')">&times;</button>
+      </div>
+      <div class="modal-body" style="line-height:1.5; font-size:0.875rem; color:var(--text-secondary);">
+        <p style="margin-bottom:12px;">Welcome to the <strong>AttritionAI</strong> platform! This dashboard uses predictive machine learning algorithms to model and forecast employee voluntary turnover (attrition) risk across your organization.</p>
+        <h4 style="color:var(--text-primary); margin: 12px 0 6px 0;">Key Modules:</h4>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+          <li><strong>Dashboard</strong>: Global KPIs, Recent Alerts, AI Predictions Summary, and top At-Risk lists.</li>
+          <li><strong>Employees</strong>: View directory listing of staff, check tenure, salaries, and satisfaction ratings.</li>
+          <li><strong>Risk Analysis</strong>: Breakdown of attrition drivers (Radar chart) and department heatmaps.</li>
+          <li><strong>AI Predictions</strong>: 6-month attrition rate curves and forecasting risk factors.</li>
+          <li><strong>Recommendations</strong>: Auto-generated HR response guidelines to improve retention.</li>
+        </ul>
+        <p>Use the global search or top department filter dropdowns to drill down into specific workforce sectors.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('modal-guide')">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Department Risk Plan Modal -->
+  <div class="modal-overlay" id="modal-risk-plan">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="risk-plan-modal-title">Department Attrition Plan</h3>
+        <button class="btn-close-modal" onclick="closeModal('modal-risk-plan')">&times;</button>
+      </div>
+      <div class="modal-body" id="risk-plan-modal-body" style="font-size:0.875rem; color:var(--text-secondary); line-height:1.5;">
+        <!-- Filled dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('modal-risk-plan')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Core script (Data will load from server APIs) -->
+  <script src="app.js"></script>
+</body>
+</html>
